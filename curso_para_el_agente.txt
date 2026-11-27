@@ -1,0 +1,1391 @@
+Python desde cero: 40 retos universitarios
+
+
+CURSO AUTOGUIADO · PYTHON DESDE CEROResolver problemas reales, un reto a la vez
+Curso práctico basado en el Banco de Retos Algorítmicos UNIMINUTO–CUN. Diseñado para principiantes: lee la situación, piensa en pasos, programa, prueba y explica.
+Empezar el curso
+
+Progreso: 0/40 retos
+
+
+
+
+Cómo estudiar
+1. EntiendeLee el contexto y encierra los datos que entran y salen.
+2. DescompónEscribe la solución en lenguaje cotidiano antes de programar.
+3. ProgramaUsa la pista, prueba el código y cambia los valores.
+4. ExplicaCuenta qué hace cada línea y valida un caso límite.
+
+Herramienta recomendada: Visual Studio Code con Python 3.11+ y la extensión oficial de Python. También puedes pegar cada solución en cualquier editor en línea de Python.
+
+
+Ruta de aprendizaje
+Módulo 1. Fundamentos: pensar como programador — retos 1–5
+Módulo 2. Decisiones y validaciones — retos 6–10
+Módulo 3. Listas, ciclos y datos — retos 11–15
+Módulo 4. Funciones para resolver problemas — retos 16–20
+Módulo 5. Optimización con restricciones — retos 21–25
+Módulo 6. Algoritmos aplicados a la vida universitaria — retos 26–30
+Módulo 7. Bienestar, seguridad y sostenibilidad — retos 31–35
+Módulo 8. Proyecto integrador — retos 36–40
+Regla de oro: no mires la solución hasta haber escrito al menos un intento. Una solución de referencia no es la única solución posible.
+
+
+Índice rápido de retos
+01020304050607080910111213141516171819202122232425262728293031323334353637383940
+
+Evaluación sugerida para Moodle
+Formativa (40%)Retos 1–20: capturas o enlace al código y explicación de pruebas.
+Aplicación (40%)Retos 21–39: adaptar entradas, validar errores y documentar supuestos.
+Proyecto (20%)Reto 40 o combinación de dos retos: función, menú, pruebas y reflexión.
+
+
+
+
+      RETO 01MovilidadBásico
+
+      Optimizador de Ruta TransMilenio en Hora Pico
+
+      Situación: Salida del trabajo a las 5:30 p.m. en Cll 72 con llegada a clase a las 6:30 p.m. en Soacha.
+
+      Tu misión: Recibir hora de salida, estación origen y destino; calcular tiempo con penalizador del 25% por hora pico y sugerir ruta fácil o expreso.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def ruta_tm(hora_salida, minutos_base, expreso=False):
+print(ruta_tm("17:30", 55, True))
+
+      Ver solución comentada de referencia
+def ruta_tm(hora_salida, minutos_base, expreso=False):
+    hora = int(hora_salida.split(":")[0])
+    pico = 16 <= hora < 20
+    tiempo = minutos_base * (1.25 if pico else 1)
+    tipo = "expresa" if expreso else "fácil"
+    return round(tiempo), tipo
+
+print(ruta_tm("17:30", 55, True))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 02MovilidadBásico
+
+      Calculadora de Costos en Taxis vs. Plataformas
+
+      Situación: Decisión de transporte rápido bajo lluvia intensa en Bogotá.
+
+      Tu misión: Recibir distancia en km, tarifa dinámica, factor lluvia y saldo disponible para determinar opción óptima dentro del presupuesto.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def comparar_transportes(km, tarifa_taxi, tarifa_app, dinamica, lluvia, saldo):
+print(comparar_transportes(8, 4500, 3500, 1.2, 0.10, 40000))
+
+      Ver solución comentada de referencia
+def comparar_transportes(km, tarifa_taxi, tarifa_app, dinamica, lluvia, saldo):
+    taxi = km * tarifa_taxi * (1 + lluvia)
+    app = km * tarifa_app * dinamica
+    opciones = {"Taxi": taxi, "Plataforma": app}
+    posibles = {n: v for n, v in opciones.items() if v <= saldo}
+    return min(posibles, key=posibles.get) if posibles else "Ninguna dentro del presupuesto"
+
+print(comparar_transportes(8, 4500, 3500, 1.2, 0.10, 40000))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 03MovilidadBásico
+
+      Validador de Subsidio y Tarjeta TuLlave (SITP)
+
+      Situación: Control de saldo y transbordos en la ventana de 110 minutos.
+
+      Tu misión: Validar saldo, tipo de usuario (Estándar, Sisbén) y tiempo transcurrido para determinar si requiere recarga.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def validar_tullave(saldo, tipo_usuario, minutos):
+print(validar_tullave(2500, "Sisbén", 40))
+
+      Ver solución comentada de referencia
+def validar_tullave(saldo, tipo_usuario, minutos):
+    subsidio = {"Estándar": 0, "Sisbén": 500}.get(tipo_usuario, 0)
+    costo = max(0, 2950 - subsidio)
+    transbordo = minutos <= 110
+    return {"puede_viajar": saldo >= costo or transbordo,
+            "requiere_recarga": saldo < costo and not transbordo,
+            "saldo_final_estimado": saldo if transbordo else saldo-costo}
+
+print(validar_tullave(2500, "Sisbén", 40))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 04MovilidadBásico
+
+      Monitoreo de Bici-parqueaderos y Batería
+
+      Situación: Desplazamiento nocturno en bicicleta o patineta eléctrica.
+
+      Tu misión: Evaluar % de batería, distancia de regreso y disponibilidad de cupos en la universidad para emitir alerta de carga o uso seguro.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def revisar_bateria(bateria, km_regreso, km_porcentaje, cupos):
+print(revisar_bateria(60, 8, 5, 12))
+
+      Ver solución comentada de referencia
+def revisar_bateria(bateria, km_regreso, km_porcentaje, cupos):
+    porcentaje_necesario = km_regreso * km_porcentaje
+    if cupos == 0:
+        return "No hay cupo: busca parqueadero alterno"
+    if bateria < porcentaje_necesario:
+        return "Cargar antes de regresar"
+    return "Uso seguro; reserva el cupo"
+
+print(revisar_bateria(60, 8, 5, 12))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 05Finanzas / TrabajoIntermedio
+
+      Simulador de Recargo Nocturno y Horas Extras
+
+      Situación: Trabajo de día en comercio/call center con salario con recargos nocturnos.
+
+      Tu misión: Calcular salario quincenal neto según horas diurnas, nocturnas (después de 7 p.m.) y festivos, aplicando descuentos de ley (8%).
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def salario_neto(salario_hora, diurnas, nocturnas, festivas):
+print(salario_neto(8000, 60, 20, 4))
+
+      Ver solución comentada de referencia
+def salario_neto(salario_hora, diurnas, nocturnas, festivas):
+    bruto = salario_hora*diurnas + salario_hora*1.35*nocturnas + salario_hora*1.75*festivas
+    return round(bruto * 0.92, 2)  # Supuesto didáctico: descuento total 8%
+
+print(salario_neto(8000, 60, 20, 4))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 06FinanzasIntermedio
+
+      Presupuesto Quincenal del Estudiante-Trabajador
+
+      Situación: Distribución de ingresos entre transporte, comida nocturna y fotocopias.
+
+      Tu misión: Registrar ingresos y gastos diarios; advertir si el saldo al día 10 no cubre pasajes hasta la quincena.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def presupuesto(ingreso, gastos_diarios, pasaje_diario, dia=10):
+print(presupuesto(900000, [25000]*15, 6500))
+
+      Ver solución comentada de referencia
+def presupuesto(ingreso, gastos_diarios, pasaje_diario, dia=10):
+    saldo = ingreso - sum(gastos_diarios[:dia])
+    dias_restantes = 15 - dia
+    necesario = dias_restantes * pasaje_diario
+    return saldo, necesario, saldo >= necesario
+
+print(presupuesto(900000, [25000]*15, 6500))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 07FinanzasBásico
+
+      Vaca Virtual para Proyectos de Aula
+
+      Situación: Compra de materiales o alquiler de equipos entre estudiantes de distintas sedes.
+
+      Tu misión: Recibir cuota meta y aportes de N integrantes; calcular faltante, pagos pendientes y distribución de excedentes.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def vaca_virtual(meta, aportes):
+print(vaca_virtual(200000, [50000, 30000, 0, 50000]))
+
+      Ver solución comentada de referencia
+def vaca_virtual(meta, aportes):
+    total = sum(aportes); diferencia = meta-total
+    if diferencia > 0:
+        return {"faltante": diferencia, "pendientes": [i+1 for i,a in enumerate(aportes) if a == 0]}
+    return {"faltante": 0, "excedente": -diferencia, "aporte_por_persona": total/len(aportes)}
+
+print(vaca_virtual(200000, [50000, 30000, 0, 50000]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 08FinanzasBásico
+
+      Comparador de Combo Comida Rápida Nocturna
+
+      Situación: Cena rápida y económica cerca del campus antes de clase a las 6:30 p.m.
+
+      Tu misión: Evaluar N opciones por precio, valor nutricional y tiempo de espera en fila para sugerir la mejor opción costo-tiempo.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def mejor_combo(opciones):
+print(mejor_combo([("A",18000,6,10),("B",15000,7,20),("C",22000,9,5)]))
+
+      Ver solución comentada de referencia
+def mejor_combo(opciones):
+    # opción = (nombre, precio, nutricion_0_a_10, minutos)
+    viables = [(n,p,nut,t) for n,p,nut,t in opciones]
+    return min(viables, key=lambda x: x[1] + 500*x[3] - 1000*x[2])
+
+print(mejor_combo([("A",18000,6,10),("B",15000,7,20),("C",22000,9,5)]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 09AcadémicoBásico
+
+      Calculadora de Nota Mínima Requerida (Tercer Corte)
+
+      Situación: Sistema de evaluación universitario (Corte 1: 30%, Corte 2: 30%, Corte 3: 40%).
+
+      Tu misión: Recibir notas de Cortes 1 y 2 para calcular la nota mínima necesaria en el Corte 3 para aprobar con mínimo 3.0.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def nota_tercer_corte(nota1, nota2, minima=3.0):
+print(nota_tercer_corte(3.2, 2.8))
+
+      Ver solución comentada de referencia
+def nota_tercer_corte(nota1, nota2, minima=3.0):
+    necesaria = (minima - nota1*.30 - nota2*.30) / .40
+    return max(0, necesaria), necesaria <= 5
+
+print(nota_tercer_corte(3.2, 2.8))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 10AcadémicoIntermedio
+
+      Detector de Cruce de Horarios y Disponibilidad
+
+      Situación: Organización de reuniones de grupo con integrantes que trabajan turnos rotativos.
+
+      Tu misión: Recibir disponibilidad horaria de 4 integrantes y encontrar franjas de coincidencia de al menos 3 personas.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def coincidencias(disponibilidades, minimo=3):
+print(coincidencias([["18-19","19-20"],["18-19"],["18-19","20-21"],["17-18","18-19"]]))
+
+      Ver solución comentada de referencia
+def coincidencias(disponibilidades, minimo=3):
+    # Cada disponibilidad es una lista de franjas, por ejemplo ["18-19", "19-20"]
+    todas = set().union(*map(set, disponibilidades))
+    return sorted(f for f in todas if sum(f in d for d in disponibilidades) >= minimo)
+
+print(coincidencias([["18-19","19-20"],["18-19"],["18-19","20-21"],["17-18","18-19"]]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 11AcadémicoBásico
+
+      Alerta de Inasistencia (Regla del 20%)
+
+      Situación: Riesgo de pérdida de asignatura por acumulación de fallas por motivos laborales.
+
+      Tu misión: Calcular el porcentaje de inasistencia según la intensidad horaria y alertar sobre las horas restantes antes de perder la materia.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def alerta_inasistencia(horas_clase, horas_faltadas, limite=.20):
+print(alerta_inasistencia(64, 8))
+
+      Ver solución comentada de referencia
+def alerta_inasistencia(horas_clase, horas_faltadas, limite=.20):
+    porcentaje = horas_faltadas/horas_clase
+    restantes = max(0, int(horas_clase*limite)-horas_faltadas)
+    return porcentaje, restantes, porcentaje >= limite
+
+print(alerta_inasistencia(64, 8))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 12AcadémicoIntermedio
+
+      Optimizador de Micro-tiempos de Estudio en el Bus
+
+      Situación: Aprovechamiento de trayectos de 1 a 2 horas en transporte público para estudiar.
+
+      Tu misión: Dada la duración del viaje y una lista de N lecturas/audios con su duración, seleccionar la combinación óptima para el trayecto.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def mochila_tiempo(items, minutos):
+print(mochila_tiempo([("Lectura",30,5),("Audio",20,4),("Video",40,8)],60))
+
+      Ver solución comentada de referencia
+def mochila_tiempo(items, minutos):
+    # items = [(nombre, duración, valor)]
+    mejor=(0, [])
+    for mascara in range(1 << len(items)):
+        elegidos=[items[i] for i in range(len(items)) if mascara>>i & 1]
+        if sum(x[1] for x in elegidos) <= minutos and sum(x[2] for x in elegidos) > mejor[0]:
+            mejor=(sum(x[2] for x in elegidos), [x[0] for x in elegidos])
+    return mejor
+
+print(mochila_tiempo([("Lectura",30,5),("Audio",20,4),("Video",40,8)],60))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 13SeguridadIntermedio
+
+      Ruta Segura y Mapeo de Zonas Iluminadas
+
+      Situación: Desplazamiento a pie desde el campus hacia la estación pasadas las 9:30 p.m.
+
+      Tu misión: Calificar 3 rutas alternativas por iluminación, comercio abierto y presencia policial; calcular índice de seguridad y recomendar ruta.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def ruta_segura(rutas):
+print(ruta_segura([("A",8,5,7),("B",6,9,8),("C",9,4,6)]))
+
+      Ver solución comentada de referencia
+def ruta_segura(rutas):
+    # ruta = (nombre, iluminación_0a10, comercio_0a10, policía_0a10)
+    return max(rutas, key=lambda r: .5*r[1]+.3*r[2]+.2*r[3])
+
+print(ruta_segura([("A",8,5,7),("B",6,9,8),("C",9,4,6)]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 14SeguridadIntermedio
+
+      Sistema de Red de Apoyo / Paradero Seguro
+
+      Situación: Estudiantes que caminan juntos al salir de clase para evitar hurtos.
+
+      Tu misión: Registrar destino final y hora de salida de N estudiantes para agruparlos automáticamente por paraderos o estaciones comunes.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def agrupar_por_destino(estudiantes):
+print(agrupar_por_destino([("Ana","Portal Norte","21:30"),("Luis","Portal Norte","21:30"),("Marta","Portal Sur","21:30")]))
+
+      Ver solución comentada de referencia
+def agrupar_por_destino(estudiantes):
+    grupos={}
+    for nombre, destino, hora in estudiantes:
+        grupos.setdefault((destino,hora), []).append(nombre)
+    return {k:v for k,v in grupos.items() if len(v)>=2}
+
+print(agrupar_por_destino([("Ana","Portal Norte","21:30"),("Luis","Portal Norte","21:30"),("Marta","Portal Sur","21:30")]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 15SeguridadBásico
+
+      Simulador de Reporte de Extravío de Documentos
+
+      Situación: Pérdida del carné, cédula o tarjeta de transporte en el trayecto nocturno.
+
+      Tu misión: Flujo interactivo que determine pasos a seguir (bloqueo, denuncia policial, reexpedición) y calcule el costo total de reposición.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def pasos_extravio(objetos):
+print(pasos_extravio(["tarjeta","carne"]))
+
+      Ver solución comentada de referencia
+def pasos_extravio(objetos):
+    pasos=[]; costo=0
+    objetos={o.lower().replace("é","e") for o in objetos}  # acepta tildes
+    if "tarjeta" in objetos: pasos += ["bloquear tarjeta"]; costo += 8000
+    if "cedula" in objetos: pasos += ["denunciar pérdida", "solicitar duplicado"]; costo += 55000
+    if "carne" in objetos: pasos += ["avisar a la universidad", "pedir reexpedición"]; costo += 15000
+    return pasos, costo
+
+print(pasos_extravio(["tarjeta","carne"]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 16ServiciosBásico
+
+      Disponibilidad de Salas de Cómputo e Impresiones
+
+      Situación: Filas para imprimir entregas académicas minutos antes de entrar a clase a las 6:30 p.m.
+
+      Tu misión: Calcular tiempo estimado de espera según páginas a imprimir, impresoras activas y personas en fila; estimar si alcanzará a entregar a tiempo.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def tiempo_impresion(paginas, impresoras, personas_fila, min_por_pagina=0.5):
+print(tiempo_impresion(40, 2, 5))
+
+      Ver solución comentada de referencia
+def tiempo_impresion(paginas, impresoras, personas_fila, min_por_pagina=0.5):
+    if impresoras <= 0: return float("inf")
+    espera = personas_fila * 2
+    impresion = paginas * min_por_pagina / impresoras
+    return espera + impresion
+
+print(tiempo_impresion(40, 2, 5))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 17ServiciosBásico
+
+      Gestión de Parqueaderos de Motos y Carros
+
+      Situación: Alta demanda de estacionamiento entre 6:00 p.m. y 6:45 p.m.
+
+      Tu misión: Controlar ingreso/salida según capacidad máxima (motos/carros) y aplicar tarifa preferencial nocturna a estudiantes con carné.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def parqueadero(cap_motos, ocup_motos, cap_carros, ocup_carros, tipo, horas):
+print(parqueadero(50,49,20,10,"moto",3))
+
+      Ver solución comentada de referencia
+def parqueadero(cap_motos, ocup_motos, cap_carros, ocup_carros, tipo, horas):
+    disponible = (ocup_motos < cap_motos) if tipo == "moto" else (ocup_carros < cap_carros)
+    tarifa = (1000 if tipo == "moto" else 2000) * horas
+    return disponible, tarifa * .8  # 20% descuento nocturno estudiantil
+
+print(parqueadero(50,49,20,10,"moto",3))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 18BienestarBásico
+
+      Planificador de Alimentación y Consumo de Cafeína
+
+      Situación: Prevención de la fatiga extrema en jornadas combinadas de trabajo y estudio.
+
+      Tu misión: Registrar ingesta de cafeína en mg; emitir alerta si supera 400 mg diarios o si hay consumo posterior a las 8:00 p.m.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def cafeina(mg, hora_ultima):
+print(cafeina(450, 21))
+
+      Ver solución comentada de referencia
+def cafeina(mg, hora_ultima):
+    alertas=[]
+    if mg > 400: alertas.append("supera 400 mg diarios")
+    if hora_ultima > 20: alertas.append("consumo posterior a las 8 p.m.")
+    return alertas or ["dentro de los límites del ejercicio"]
+
+print(cafeina(450, 21))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 19SostenibilidadBásico
+
+      Cálculo de Huella de Carbono del Desplazamiento
+
+      Situación: Evaluación del impacto ambiental del transporte diario de los estudiantes en Bogotá.
+
+      Tu misión: Ingresar medios de transporte utilizados y km recorridos semanales para calcular emisiones de CO2 individuales.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def huella_km(trayectos, semanas=1):
+print(huella_km([("bus",80),("moto",20)]))
+
+      Ver solución comentada de referencia
+def huella_km(trayectos, semanas=1):
+    factores={"bus":0.10,"moto":0.12,"carro":0.21,"bici":0,"caminar":0}
+    return sum(km*factores.get(m,0) for m,km in trayectos)*semanas
+
+print(huella_km([("bus",80),("moto",20)]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 20MovilidadBásico
+
+      Monitor de Clima y Paso por Encharcamientos
+
+      Situación: Fuertes lluvias nocturnas que inundan avenidas principales (Auto Norte, Cll 80).
+
+      Tu misión: Evaluar reporte climático y estado de 3 avenidas clave para sugerir rutas alternativas o retraso preventivo de salida.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def clima(rain, avenidas):
+print(clima(8, [("AutoNorte",8),("Calle80",6),("Calle13",3)]))
+
+      Ver solución comentada de referencia
+def clima(rain, avenidas):
+    inundadas=[nombre for nombre, nivel in avenidas if nivel >= 7]
+    if rain >= 7 or len(inundadas)>=2: return "Retrasar salida o usar ruta alternativa", inundadas
+    return "Salida normal con precaución", inundadas
+
+print(clima(8, [("AutoNorte",8),("Calle80",6),("Calle13",3)]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 21Delivery / TrabajoAvanzado
+
+      Optimización de Rutas de Entrega Nocturna
+
+      Situación: Estudiantes que trabajan en apps de reparto tras salir de clase a las 9:30 p.m.
+
+      Tu misión: Dados 4 pedidos con dirección, distancia y propina, ordenar entregas para maximizar ganancias en máximo 1.5 horas.
+
+      Conceptos: optimización, ordenamiento y decisiones bajo restricciones
+
+      Ruta paso a paso
+Define la restricción principal y la medida de éxito.
+Compara varias decisiones posibles.
+Ordena o explora combinaciones cuando sea necesario.
+Justifica por qué tu estrategia es razonable y pruébala.
+
+      Ver pista de inicio
+def entregas(pedidos, limite=90):
+print(entregas([("A",30,12000),("B",50,18000),("C",20,7000),("D",40,16000)]))
+
+      Ver solución comentada de referencia
+def entregas(pedidos, limite=90):
+    # pedido=(id, minutos, ganancia); estrategia didáctica: mejor ganancia por minuto
+    orden=sorted(pedidos, key=lambda x:x[2]/x[1], reverse=True)
+    elegidas=[]; tiempo=0
+    for p in orden:
+        if tiempo+p[1] <= limite: elegidas.append(p); tiempo+=p[1]
+    return elegidas, sum(p[2] for p in elegidas)
+
+print(entregas([("A",30,12000),("B",50,18000),("C",20,7000),("D",40,16000)]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 22ComercioIntermedio
+
+      Gestión de Inventario en Minimarkets Cercanos
+
+      Situación: Locales comerciales con flujo masivo de estudiantes en horas pico nocturnas.
+
+      Tu misión: Controlar stock de N productos; emitir alerta de stock crítico (<5 unidades) e identificar el producto más vendido.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def inventario(productos, vendidos):
+print(inventario({"Arroz":3,"Agua":12,"Galletas":4}, {"Arroz":20,"Agua":15,"Galletas":9}))
+
+      Ver solución comentada de referencia
+def inventario(productos, vendidos):
+    criticos=[(n,s) for n,s in productos.items() if s<5]
+    mas_vendido=max(vendidos, key=vendidos.get) if vendidos else None
+    return criticos, mas_vendido
+
+print(inventario({"Arroz":3,"Agua":12,"Galletas":4}, {"Arroz":20,"Agua":15,"Galletas":9}))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 23MovilidadIntermedio
+
+      Calculadora de Costos Compartidos en Uber Pool
+
+      Situación: Compañeros que viven hacia el mismo sector y comparten vehículo al salir del campus.
+
+      Tu misión: Ingresar tarifa total, paradas intermedias y km recorridos a cada destino para prorratear el pago equitativamente.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def dividir_viaje(tarifa, distancias):
+print(dividir_viaje(30000,[5,3,2]))
+
+      Ver solución comentada de referencia
+def dividir_viaje(tarifa, distancias):
+    total=sum(distancias)
+    return {i+1: round(tarifa*d/total,2) for i,d in enumerate(distancias)}
+
+print(dividir_viaje(30000,[5,3,2]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 24TrabajoIntermedio
+
+      Planificador de Turnos para Call Center Nocturno
+
+      Situación: Jornadas laborales de medianoche a 6:00 a.m. combinadas con clases presenciales.
+
+      Tu misión: Validar que el horario propuesto garantice al menos 6 horas continuas de descanso entre clases y turnos laborales.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def turno_valido(fin_turno, inicio_clase, descanso_min=360):
+print(turno_valido(6, 13))
+
+      Ver solución comentada de referencia
+def turno_valido(fin_turno, inicio_clase, descanso_min=360):
+    # horas en formato decimal; permite cruzar medianoche
+    if inicio_clase < fin_turno: inicio_clase += 24
+    return inicio_clase-fin_turno >= descanso_min/60
+
+print(turno_valido(6, 13))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 25AcadémicoBásico
+
+      Control de Préstamos y Penalizaciones de Biblioteca
+
+      Situación: Préstamos de reserva especial para uso durante las clases nocturnas.
+
+      Tu misión: Registrar hora de préstamo y devolución; si excede las 2 horas, calcular la multa por cada minuto de retraso.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def multa_biblioteca(hora_prestamo, hora_devolucion, tarifa_min=100):
+print(multa_biblioteca(18*60, 20*60+15))
+
+      Ver solución comentada de referencia
+def multa_biblioteca(hora_prestamo, hora_devolucion, tarifa_min=100):
+    retraso=max(0, hora_devolucion-hora_prestamo-120)
+    return retraso, retraso*tarifa_min
+
+print(multa_biblioteca(18*60, 20*60+15))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 26AcadémicoBásico
+
+      Simulador de Matrícula Sabatina vs. Nocturna
+
+      Situación: Ajuste de carga académica entre semana y fin de semana para nivelar tiempo.
+
+      Tu misión: Recibir créditos de materias elegidas, verificar tope máximo (18 créditos) y calcular costo con descuento por convenio.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def matricula(creditos, costo_credito, descuento=.10):
+print(matricula([3,3,2,4], 150000))
+
+      Ver solución comentada de referencia
+def matricula(creditos, costo_credito, descuento=.10):
+    if sum(creditos)>18: return "Supera el tope de 18 créditos"
+    return round(sum(creditos)*costo_credito*(1-descuento),2)
+
+print(matricula([3,3,2,4], 150000))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 27AcadémicoIntermedio
+
+      Validador de Prerrequisitos del Plan de Estudios
+
+      Situación: Planificación de asignaturas para el siguiente semestre según historia académica.
+
+      Tu misión: Dado un registro de materias aprobadas y una lista de prerrequisitos, listar automáticamente las asignaturas habilitadas.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def materias_habilitadas(aprobadas, materias):
+print(materias_habilitadas(["Python I","Matemáticas"], {"Python II":["Python I"],"Algoritmos":["Python I","Matemáticas"],"BD":["Redes"]}))
+
+      Ver solución comentada de referencia
+def materias_habilitadas(aprobadas, materias):
+    return [nombre for nombre, requisitos in materias.items() if set(requisitos)<=set(aprobadas)]
+
+print(materias_habilitadas(["Python I","Matemáticas"], {"Python II":["Python I"],"Algoritmos":["Python I","Matemáticas"],"BD":["Redes"]}))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 28AcadémicoIntermedio
+
+      Evaluador del Impacto de Cancelar Materia
+
+      Situación: Decisión de retirar una asignatura antes del límite para no afectar el promedio acumulado.
+
+      Tu misión: Calcular promedio actual y simular promedio proyectado al final del semestre en dos escenarios (mantener o retirar).
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def promedio(notas):
+def comparar_cancelacion(actual, materia, retiro=False):
+print(comparar_cancelacion([(4,3),(3,2)], (2,3), True))
+
+      Ver solución comentada de referencia
+def promedio(notas):
+    return sum(n*p for n,p in notas)/sum(p for n,p in notas)
+def comparar_cancelacion(actual, materia, retiro=False):
+    return promedio(actual) if retiro else promedio(actual+ [materia])
+
+print(comparar_cancelacion([(4,3),(3,2)], (2,3), True))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 29BienestarIntermedio
+
+      Monitor de Deuda de Sueño Semanal
+
+      Situación: Restricción severa de horas de descanso por trabajo y estudio.
+
+      Tu misión: Registrar horas dormidas durante 7 días; comparar con meta de 7h/día y alertar si hay más de 2 días seguidos con <5h.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def deuda_sueno(horas):
+print(deuda_sueno([6,4,4,7,6,5,7]))
+
+      Ver solución comentada de referencia
+def deuda_sueno(horas):
+    racha=0; mayor=0
+    for h in horas:
+        racha = racha+1 if h<5 else 0; mayor=max(mayor,racha)
+    deuda=sum(max(0,7-h) for h in horas)
+    return deuda, mayor>2
+
+print(deuda_sueno([6,4,4,7,6,5,7]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 30BienestarBásico
+
+      Control de Hidratación en la Jornada Continua
+
+      Situación: Continuidad de 8 a 10 horas entre oficina y aulas sin beber suficiente agua.
+
+      Tu misión: Calcular requerimiento hídrico diario según peso en kg, registrar ingestas en mL y mostrar porcentaje de avance hacia la meta.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def hidratacion(peso, ingestas):
+print(hidratacion(70,[500,400,600]))
+
+      Ver solución comentada de referencia
+def hidratacion(peso, ingestas):
+    meta=peso*35
+    total=sum(ingestas)
+    return meta,total,round(total/meta*100,1)
+
+print(hidratacion(70,[500,400,600]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 31BienestarBásico
+
+      Evaluador del Nivel de Estrés por Carga Combinada
+
+      Situación: Identificación de factores de riesgo de agotamiento académico y laboral (Burnout).
+
+      Tu misión: Test de 5 preguntas sobre carga laboral y académica; determinar nivel de riesgo (Bajo, Medio, Alto) y recomendar pausas.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def estres(respuestas):
+print(estres([3,2,3,1,2]))
+
+      Ver solución comentada de referencia
+def estres(respuestas):
+    puntaje=sum(respuestas)
+    nivel="Bajo" if puntaje<=6 else "Medio" if puntaje<=12 else "Alto"
+    return nivel, "Pausa activa y pedir apoyo" if nivel!="Bajo" else "Mantener hábitos"
+
+print(estres([3,2,3,1,2]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 32BienestarBásico
+
+      Contador de Pasos y Distancia en Transbordos
+
+      Situación: Caminatas dentro de portales de TransMilenio (Ricaurte, Banderas) y acceso al campus.
+
+      Tu misión: Sumar pasos de 3 tramos del día, convertirlos a km y estimar calorías quemadas durante el desplazamiento.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def pasos_distancia_calorias(tramos, longitud_m=.75):
+print(pasos_distancia_calorias([1200,800,1500]))
+
+      Ver solución comentada de referencia
+def pasos_distancia_calorias(tramos, longitud_m=.75):
+    pasos=sum(tramos); km=pasos*longitud_m/1000
+    calorias=km*60
+    return pasos, round(km,2), round(calorias,1)
+
+print(pasos_distancia_calorias([1200,800,1500]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 33SeguridadBásico
+
+      Simulador de Batería y Ahorro para Emergencias
+
+      Situación: Regreso a casa de noche con poca batería en el celular.
+
+      Tu misión: Determinar si la batería alcanzará para la duración del viaje de regreso y recomendar funciones a desactivar (GPS, Datos).
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def bateria_emergencia(bateria, minutos_viaje, consumo_por_minuto):
+print(bateria_emergencia(30,90,.4))
+
+      Ver solución comentada de referencia
+def bateria_emergencia(bateria, minutos_viaje, consumo_por_minuto):
+    necesaria=minutos_viaje*consumo_por_minuto
+    return bateria>=necesaria, ["GPS","Datos móviles"] if bateria<necesaria else []
+
+print(bateria_emergencia(30,90,.4))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 34SeguridadIntermedio
+
+      Registro y Clasificación de Incidencias en Campus
+
+      Situación: Reportes colaborativos de seguridad en los alrededores de las sedes universitarias.
+
+      Tu misión: Almacenar lista de incidentes (evento, hora, sector); filtrar y desplegar únicamente los ocurridos entre 8:00 p.m. y 10:30 p.m.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def incidencias_nocturnas(incidentes):
+print(incidencias_nocturnas([{"evento":"hurto","hora":"21:10","sector":"A"},{"evento":"caída","hora":"18:00","sector":"B"}]))
+
+      Ver solución comentada de referencia
+def incidencias_nocturnas(incidentes):
+    # Las horas en formato "HH:MM" se comparan como texto
+    return [i for i in incidentes if "20:00" <= i["hora"] <= "22:30"]
+
+print(incidencias_nocturnas([{"evento":"hurto","hora":"21:10","sector":"A"},{"evento":"caída","hora":"18:00","sector":"B"}]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 35SeguridadBásico
+
+      Validador de Identidad y Control de Acceso
+
+      Situación: Control de torniquetes de acceso peatonal para estudiantes de la jornada nocturna.
+
+      Tu misión: Validar número de documento en la base de datos de matriculados activos; registrar timestamp o incrementar fallos.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def acceso(documento, matriculados, fallos):
+print(acceso("123", {"123","456"}, 0))
+
+      Ver solución comentada de referencia
+def acceso(documento, matriculados, fallos):
+    if documento in matriculados: return "Acceso permitido", fallos
+    return "Acceso denegado", fallos+1
+
+print(acceso("123", {"123","456"}, 0))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 36SeguridadBásico
+
+      Calculadora de Costos por Pérdida de Objetos
+
+      Situación: Extravío de pertenencias personales o académicos en transporte público o aulas.
+
+      Tu misión: Registrar lista de objetos perdidos con su valor estimado; calcular pérdida total y clasificar prioridad de reposición.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def perdida(objetos):
+print(perdida([("cuaderno",30000),("celular",900000),("carné",15000)]))
+
+      Ver solución comentada de referencia
+def perdida(objetos):
+    total=sum(valor for nombre,valor in objetos)
+    prioridad=sorted(objetos, key=lambda x:x[1], reverse=True)
+    return total, prioridad
+
+print(perdida([("cuaderno",30000),("celular",900000),("carné",15000)]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 37Vida UniversitariaIntermedio
+
+      Simulador de Arriendo Compartido entre Estudiantes
+
+      Situación: Alquiler de vivienda en grupo cerca del campus para reducir tiempos de traslado.
+
+      Tu misión: Dividir canon de arriendo y servicios públicos entre integrantes según el área de habitación ocupada.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def arriendo(canon, servicios, habitaciones):
+print(arriendo(1200000,300000,{"Ana":12,"Luis":10,"Marta":8}))
+
+      Ver solución comentada de referencia
+def arriendo(canon, servicios, habitaciones):
+    total=canon+servicios; area_total=sum(habitaciones.values())
+    return {n: round(total*area/area_total,2) for n,area in habitaciones.items()}
+
+print(arriendo(1200000,300000,{"Ana":12,"Luis":10,"Marta":8}))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 38TecnologíaBásico
+
+      Cálculo de Consumo de Datos en Clases Híbridas
+
+      Situación: Conexión a clases remotas o descarga de archivos pesados con datos móviles en el bus.
+
+      Tu misión: Dado el paquete de datos mensual en GB y el consumo por hora de videollamada, calcular en qué día exacto se agotarían los datos.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def agotamiento_datos(paquete_gb, consumo_hora_gb, horas_diarias, dias_mes=30):
+print(agotamiento_datos(20,.7,2))
+
+      Ver solución comentada de referencia
+import math
+def agotamiento_datos(paquete_gb, consumo_hora_gb, horas_diarias, dias_mes=30):
+    consumo_dia=consumo_hora_gb*horas_diarias
+    if consumo_dia <= 0: return None, consumo_dia
+    dia=math.ceil(round(paquete_gb/consumo_dia, 9))
+    return (dia if dia<=dias_mes else None), consumo_dia  # None: no se agotan en el mes
+
+print(agotamiento_datos(20,.7,2))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 39FinanzasIntermedio
+
+      Planificador de Compra en Merca Nocturna
+
+      Situación: Aprovechamiento de promociones de última hora en supermercados al salir de clase (9:30 p.m.).
+
+      Tu misión: Dado un presupuesto límite P y productos con rebaja, seleccionar la combinación que maximice ítems sin exceder P.
+
+      Conceptos: funciones, listas, diccionarios y ciclos
+
+      Ruta paso a paso
+Divide el reto en una función pequeña.
+Elige la estructura de datos: lista o diccionario.
+Recorre los datos con un ciclo y guarda resultados.
+Prueba casos vacíos, extremos y datos inválidos.
+
+      Ver pista de inicio
+def compra_maxima(presupuesto, productos):
+print(compra_maxima(50000,[("arroz",12000),("leche",5000),("huevos",14000),("pan",4000)]))
+
+      Ver solución comentada de referencia
+def compra_maxima(presupuesto, productos):
+    # productos=(nombre, precio_rebajado); maximiza cantidad con estrategia de menor precio
+    compra=[]; restante=presupuesto
+    for n,p in sorted(productos,key=lambda x:x[1]):
+        if p<=restante: compra.append(n); restante-=p
+    return compra, restante
+
+print(compra_maxima(50000,[("arroz",12000),("leche",5000),("huevos",14000),("pan",4000)]))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+      RETO 40MovilidadBásico
+
+      Eficiencia de Vehículo / Moto en Tráfico Bogotano
+
+      Situación: Consumo elevado de combustible por trancones prolongados en avenidas principales.
+
+      Tu misión: Recibir km recorridos y galones consumidos; calcular rendimiento real (km/galón) y comparar costo frente a TransMilenio.
+
+      Conceptos: variables, entrada/salida, condicionales
+
+      Ruta paso a paso
+Subraya los datos de entrada y la salida esperada.
+Convierte el problema en variables con nombres claros.
+Escribe una condición o cálculo sencillo.
+Prueba con un caso normal y un caso límite.
+
+      Ver pista de inicio
+def eficiencia(km, galones, costo_galon, pasaje_transmilenio, viajes):
+print(eficiencia(120,4,16000,2950,10))
+
+      Ver solución comentada de referencia
+def eficiencia(km, galones, costo_galon, pasaje_transmilenio, viajes):
+    rendimiento=km/galones
+    costo_transporte=galones*costo_galon
+    costo_tm=pasaje_transmilenio*viajes
+    return rendimiento, costo_transporte, costo_tm
+
+print(eficiencia(120,4,16000,2950,10))
+Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.
+
+       Marcar reto como completado
+
+    
+
+Proyecto final
+Elige un reto y conviértelo en una pequeña aplicación de consola: menú, validación de entradas, funciones separadas y al menos cinco pruebas. Entrega el archivo .py, una captura de ejecución y un párrafo explicando qué mejorarías.
+
+
+Curso: Python desde cero — 40 retos universitariosMaterial autoguiado elaborado a partir del banco suministrado por el estudiante. El logotipo CUN se utiliza como referencia visual institucional. Los valores de tarifas, factores y umbrales son supuestos didácticos: ajústalos a la normativa o contexto institucional antes de usarlos en decisiones reales.
+
+const boxes=[...document.querySelectorAll('input[data-reto]')];const count=document.getElementById('count'),fill=document.getElementById('fill');function update(){let n=boxes.filter(x=>x.checked).length;count.textContent=n;fill.style.width=(n/40*100)+'%';localStorage.setItem('python40',JSON.stringify(boxes.map(x=>x.checked)))}try{JSON.parse(localStorage.getItem('python40')||'[]').forEach((v,i)=>boxes[i].checked=v)}catch(e){}boxes.forEach(x=>x.addEventListener('change',update));update();
