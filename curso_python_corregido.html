@@ -1,0 +1,674 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python desde cero: 40 retos universitarios</title>
+<style>
+:root{--ink:#182238;--blue:#3157d5;--light:#f4f7ff;--accent:#f59e0b;--green:#0f766e;--line:#dbe2f0}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f7f9fc;line-height:1.55}header{background:linear-gradient(135deg,#064e3b,#0f9f6e);color:#fff;padding:56px 20px 48px}.wrap{max-width:1050px;margin:auto}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.05;margin:10px 0 18px}h2{margin-top:0;font-size:2rem}h3{font-size:1.45rem;margin:9px 0}h4{margin-bottom:6px}.subtitle{font-size:1.15rem;max-width:760px}.pill{display:inline-block;background:#fbbf24;color:#1e293b;padding:5px 12px;border-radius:999px;font-weight:bold;font-size:.8rem}main{padding:28px 20px}section,.reto{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 5px 18px #1e3a8a0b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--light);border-radius:12px;padding:16px;border-left:5px solid var(--blue)}.toc a{display:inline-block;margin:4px;padding:6px 9px;border-radius:7px;text-decoration:none;background:#e2f5e9;color:#087f5b;font-weight:bold;font-size:.85rem}.reto-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.badge,.tag,.level{font-size:.74rem;font-weight:bold;padding:4px 9px;border-radius:999px}.badge{background:#065f46;color:white}.tag{background:#d9f3e4;color:#087f5b}.level.básico{background:#dcfce7;color:#166534}.level.intermedio{background:#fef3c7;color:#92400e}.level.avanzado{background:#fee2e2;color:#991b1b}.context{background:#fff8e7;border-left:4px solid var(--accent);padding:10px 13px}pre{background:#111827;color:#e5e7eb;padding:16px;border-radius:10px;overflow:auto;font-size:.88rem;line-height:1.45}code{font-family:Consolas,Monaco,monospace}summary{cursor:pointer;font-weight:bold;color:#087f5b;padding:8px 0}.solution summary{color:var(--green)}.note{background:#ecfdf5;border-left:4px solid #10b981;padding:10px}.check{display:block;margin-top:18px;padding:11px;background:#f8fafc;border-radius:9px;font-weight:bold}input{transform:scale(1.25);margin-right:8px}footer{padding:35px 20px;background:#064e3b;color:#d1fae5}.small{font-size:.9rem;color:#526078}.progress{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px}.bar{height:9px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin-top:5px}.fill{height:100%;background:#10b981;width:0%;transition:width .3s}.btn{display:inline-block;background:#fff;color:#1e3a8a;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:bold;margin-top:12px}@media print{.progress,.toc,details summary,.check{display:none}section,.reto{box-shadow:none;break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><img src="data:image/png;base64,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" alt="Logo CUN" /></div><span class="pill">CURSO AUTOGUIADO · PYTHON DESDE CERO</span><h1>Resolver problemas reales, un reto a la vez</h1><p class="subtitle">Curso práctico basado en el Banco de Retos Algorítmicos UNIMINUTO–CUN. Diseñado para principiantes: lee la situación, piensa en pasos, programa, prueba y explica.</p><a class="btn" href="#ruta">Empezar el curso</a></div></header>
+<div class="progress"><div class="wrap"><b>Progreso: <span id="count">0</span>/40 retos</b><div class="bar"><div class="fill" id="fill"></div></div></div></div>
+<main class="wrap"><section id="ruta"><h2>Cómo estudiar</h2><div class="grid"><div class="card"><b>1. Entiende</b><br>Lee el contexto y encierra los datos que entran y salen.</div><div class="card"><b>2. Descompón</b><br>Escribe la solución en lenguaje cotidiano antes de programar.</div><div class="card"><b>3. Programa</b><br>Usa la pista, prueba el código y cambia los valores.</div><div class="card"><b>4. Explica</b><br>Cuenta qué hace cada línea y valida un caso límite.</div></div><p class="small"><b>Herramienta recomendada:</b> Visual Studio Code con Python 3.11+ y la extensión oficial de Python. También puedes pegar cada solución en cualquier editor en línea de Python.</p></section>
+<section><h2>Ruta de aprendizaje</h2><ol><li><b>Módulo 1.</b> Fundamentos: pensar como programador — retos 1–5</li><li><b>Módulo 2.</b> Decisiones y validaciones — retos 6–10</li><li><b>Módulo 3.</b> Listas, ciclos y datos — retos 11–15</li><li><b>Módulo 4.</b> Funciones para resolver problemas — retos 16–20</li><li><b>Módulo 5.</b> Optimización con restricciones — retos 21–25</li><li><b>Módulo 6.</b> Algoritmos aplicados a la vida universitaria — retos 26–30</li><li><b>Módulo 7.</b> Bienestar, seguridad y sostenibilidad — retos 31–35</li><li><b>Módulo 8.</b> Proyecto integrador — retos 36–40</li></ol><p><b>Regla de oro:</b> no mires la solución hasta haber escrito al menos un intento. Una solución de referencia no es la única solución posible.</p></section>
+<section class="toc"><h2>Índice rápido de retos</h2><a href="#reto-1">01</a><a href="#reto-2">02</a><a href="#reto-3">03</a><a href="#reto-4">04</a><a href="#reto-5">05</a><a href="#reto-6">06</a><a href="#reto-7">07</a><a href="#reto-8">08</a><a href="#reto-9">09</a><a href="#reto-10">10</a><a href="#reto-11">11</a><a href="#reto-12">12</a><a href="#reto-13">13</a><a href="#reto-14">14</a><a href="#reto-15">15</a><a href="#reto-16">16</a><a href="#reto-17">17</a><a href="#reto-18">18</a><a href="#reto-19">19</a><a href="#reto-20">20</a><a href="#reto-21">21</a><a href="#reto-22">22</a><a href="#reto-23">23</a><a href="#reto-24">24</a><a href="#reto-25">25</a><a href="#reto-26">26</a><a href="#reto-27">27</a><a href="#reto-28">28</a><a href="#reto-29">29</a><a href="#reto-30">30</a><a href="#reto-31">31</a><a href="#reto-32">32</a><a href="#reto-33">33</a><a href="#reto-34">34</a><a href="#reto-35">35</a><a href="#reto-36">36</a><a href="#reto-37">37</a><a href="#reto-38">38</a><a href="#reto-39">39</a><a href="#reto-40">40</a></section>
+<section><h2>Evaluación sugerida para Moodle</h2><div class="grid"><div class="card"><b>Formativa (40%)</b><br>Retos 1–20: capturas o enlace al código y explicación de pruebas.</div><div class="card"><b>Aplicación (40%)</b><br>Retos 21–39: adaptar entradas, validar errores y documentar supuestos.</div><div class="card"><b>Proyecto (20%)</b><br>Reto 40 o combinación de dos retos: función, menú, pruebas y reflexión.</div></div></section>
+<article class="reto" id="reto-1">
+      <div class="reto-head"><span class="badge">RETO 01</span><span class="tag">Movilidad</span><span class="level básico">Básico</span></div>
+      <h3>Optimizador de Ruta TransMilenio en Hora Pico</h3>
+      <p class="context"><b>Situación:</b> Salida del trabajo a las 5:30 p.m. en Cll 72 con llegada a clase a las 6:30 p.m. en Soacha.</p>
+      <p><b>Tu misión:</b> Recibir hora de salida, estación origen y destino; calcular tiempo con penalizador del 25% por hora pico y sugerir ruta fácil o expreso.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def ruta_tm(hora_salida, minutos_base, expreso=False):
+print(ruta_tm(&quot;17:30&quot;, 55, True))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def ruta_tm(hora_salida, minutos_base, expreso=False):
+    hora = int(hora_salida.split(&quot;:&quot;)[0])
+    pico = 16 &lt;= hora &lt; 20
+    tiempo = minutos_base * (1.25 if pico else 1)
+    tipo = &quot;expresa&quot; if expreso else &quot;fácil&quot;
+    return round(tiempo), tipo
+
+print(ruta_tm(&quot;17:30&quot;, 55, True))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="1"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-2">
+      <div class="reto-head"><span class="badge">RETO 02</span><span class="tag">Movilidad</span><span class="level básico">Básico</span></div>
+      <h3>Calculadora de Costos en Taxis vs. Plataformas</h3>
+      <p class="context"><b>Situación:</b> Decisión de transporte rápido bajo lluvia intensa en Bogotá.</p>
+      <p><b>Tu misión:</b> Recibir distancia en km, tarifa dinámica, factor lluvia y saldo disponible para determinar opción óptima dentro del presupuesto.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def comparar_transportes(km, tarifa_taxi, tarifa_app, dinamica, lluvia, saldo):
+print(comparar_transportes(8, 4500, 3500, 1.2, 0.10, 40000))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def comparar_transportes(km, tarifa_taxi, tarifa_app, dinamica, lluvia, saldo):
+    taxi = km * tarifa_taxi * (1 + lluvia)
+    app = km * tarifa_app * dinamica
+    opciones = {&quot;Taxi&quot;: taxi, &quot;Plataforma&quot;: app}
+    posibles = {n: v for n, v in opciones.items() if v &lt;= saldo}
+    return min(posibles, key=posibles.get) if posibles else &quot;Ninguna dentro del presupuesto&quot;
+
+print(comparar_transportes(8, 4500, 3500, 1.2, 0.10, 40000))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="2"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-3">
+      <div class="reto-head"><span class="badge">RETO 03</span><span class="tag">Movilidad</span><span class="level básico">Básico</span></div>
+      <h3>Validador de Subsidio y Tarjeta TuLlave (SITP)</h3>
+      <p class="context"><b>Situación:</b> Control de saldo y transbordos en la ventana de 110 minutos.</p>
+      <p><b>Tu misión:</b> Validar saldo, tipo de usuario (Estándar, Sisbén) y tiempo transcurrido para determinar si requiere recarga.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def validar_tullave(saldo, tipo_usuario, minutos):
+print(validar_tullave(2500, &quot;Sisbén&quot;, 40))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def validar_tullave(saldo, tipo_usuario, minutos):
+    subsidio = {&quot;Estándar&quot;: 0, &quot;Sisbén&quot;: 500}.get(tipo_usuario, 0)
+    costo = max(0, 2950 - subsidio)
+    transbordo = minutos &lt;= 110
+    return {&quot;puede_viajar&quot;: saldo &gt;= costo or transbordo,
+            &quot;requiere_recarga&quot;: saldo &lt; costo and not transbordo,
+            &quot;saldo_final_estimado&quot;: saldo if transbordo else saldo-costo}
+
+print(validar_tullave(2500, &quot;Sisbén&quot;, 40))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="3"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-4">
+      <div class="reto-head"><span class="badge">RETO 04</span><span class="tag">Movilidad</span><span class="level básico">Básico</span></div>
+      <h3>Monitoreo de Bici-parqueaderos y Batería</h3>
+      <p class="context"><b>Situación:</b> Desplazamiento nocturno en bicicleta o patineta eléctrica.</p>
+      <p><b>Tu misión:</b> Evaluar % de batería, distancia de regreso y disponibilidad de cupos en la universidad para emitir alerta de carga o uso seguro.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def revisar_bateria(bateria, km_regreso, km_porcentaje, cupos):
+print(revisar_bateria(60, 8, 5, 12))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def revisar_bateria(bateria, km_regreso, km_porcentaje, cupos):
+    porcentaje_necesario = km_regreso * km_porcentaje
+    if cupos == 0:
+        return &quot;No hay cupo: busca parqueadero alterno&quot;
+    if bateria &lt; porcentaje_necesario:
+        return &quot;Cargar antes de regresar&quot;
+    return &quot;Uso seguro; reserva el cupo&quot;
+
+print(revisar_bateria(60, 8, 5, 12))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="4"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-5">
+      <div class="reto-head"><span class="badge">RETO 05</span><span class="tag">Finanzas / Trabajo</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Simulador de Recargo Nocturno y Horas Extras</h3>
+      <p class="context"><b>Situación:</b> Trabajo de día en comercio/call center con salario con recargos nocturnos.</p>
+      <p><b>Tu misión:</b> Calcular salario quincenal neto según horas diurnas, nocturnas (después de 7 p.m.) y festivos, aplicando descuentos de ley (8%).</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def salario_neto(salario_hora, diurnas, nocturnas, festivas):
+print(salario_neto(8000, 60, 20, 4))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def salario_neto(salario_hora, diurnas, nocturnas, festivas):
+    bruto = salario_hora*diurnas + salario_hora*1.35*nocturnas + salario_hora*1.75*festivas
+    return round(bruto * 0.92, 2)  # Supuesto didáctico: descuento total 8%
+
+print(salario_neto(8000, 60, 20, 4))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="5"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-6">
+      <div class="reto-head"><span class="badge">RETO 06</span><span class="tag">Finanzas</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Presupuesto Quincenal del Estudiante-Trabajador</h3>
+      <p class="context"><b>Situación:</b> Distribución de ingresos entre transporte, comida nocturna y fotocopias.</p>
+      <p><b>Tu misión:</b> Registrar ingresos y gastos diarios; advertir si el saldo al día 10 no cubre pasajes hasta la quincena.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def presupuesto(ingreso, gastos_diarios, pasaje_diario, dia=10):
+print(presupuesto(900000, [25000]*15, 6500))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def presupuesto(ingreso, gastos_diarios, pasaje_diario, dia=10):
+    saldo = ingreso - sum(gastos_diarios[:dia])
+    dias_restantes = 15 - dia
+    necesario = dias_restantes * pasaje_diario
+    return saldo, necesario, saldo &gt;= necesario
+
+print(presupuesto(900000, [25000]*15, 6500))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="6"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-7">
+      <div class="reto-head"><span class="badge">RETO 07</span><span class="tag">Finanzas</span><span class="level básico">Básico</span></div>
+      <h3>Vaca Virtual para Proyectos de Aula</h3>
+      <p class="context"><b>Situación:</b> Compra de materiales o alquiler de equipos entre estudiantes de distintas sedes.</p>
+      <p><b>Tu misión:</b> Recibir cuota meta y aportes de N integrantes; calcular faltante, pagos pendientes y distribución de excedentes.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def vaca_virtual(meta, aportes):
+print(vaca_virtual(200000, [50000, 30000, 0, 50000]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def vaca_virtual(meta, aportes):
+    total = sum(aportes); diferencia = meta-total
+    if diferencia &gt; 0:
+        return {&quot;faltante&quot;: diferencia, &quot;pendientes&quot;: [i+1 for i,a in enumerate(aportes) if a == 0]}
+    return {&quot;faltante&quot;: 0, &quot;excedente&quot;: -diferencia, &quot;aporte_por_persona&quot;: total/len(aportes)}
+
+print(vaca_virtual(200000, [50000, 30000, 0, 50000]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="7"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-8">
+      <div class="reto-head"><span class="badge">RETO 08</span><span class="tag">Finanzas</span><span class="level básico">Básico</span></div>
+      <h3>Comparador de Combo Comida Rápida Nocturna</h3>
+      <p class="context"><b>Situación:</b> Cena rápida y económica cerca del campus antes de clase a las 6:30 p.m.</p>
+      <p><b>Tu misión:</b> Evaluar N opciones por precio, valor nutricional y tiempo de espera en fila para sugerir la mejor opción costo-tiempo.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def mejor_combo(opciones):
+print(mejor_combo([(&quot;A&quot;,18000,6,10),(&quot;B&quot;,15000,7,20),(&quot;C&quot;,22000,9,5)]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def mejor_combo(opciones):
+    # opción = (nombre, precio, nutricion_0_a_10, minutos)
+    viables = [(n,p,nut,t) for n,p,nut,t in opciones]
+    return min(viables, key=lambda x: x[1] + 500*x[3] - 1000*x[2])
+
+print(mejor_combo([(&quot;A&quot;,18000,6,10),(&quot;B&quot;,15000,7,20),(&quot;C&quot;,22000,9,5)]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="8"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-9">
+      <div class="reto-head"><span class="badge">RETO 09</span><span class="tag">Académico</span><span class="level básico">Básico</span></div>
+      <h3>Calculadora de Nota Mínima Requerida (Tercer Corte)</h3>
+      <p class="context"><b>Situación:</b> Sistema de evaluación universitario (Corte 1: 30%, Corte 2: 30%, Corte 3: 40%).</p>
+      <p><b>Tu misión:</b> Recibir notas de Cortes 1 y 2 para calcular la nota mínima necesaria en el Corte 3 para aprobar con mínimo 3.0.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def nota_tercer_corte(nota1, nota2, minima=3.0):
+print(nota_tercer_corte(3.2, 2.8))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def nota_tercer_corte(nota1, nota2, minima=3.0):
+    necesaria = (minima - nota1*.30 - nota2*.30) / .40
+    return max(0, necesaria), necesaria &lt;= 5
+
+print(nota_tercer_corte(3.2, 2.8))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="9"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-10">
+      <div class="reto-head"><span class="badge">RETO 10</span><span class="tag">Académico</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Detector de Cruce de Horarios y Disponibilidad</h3>
+      <p class="context"><b>Situación:</b> Organización de reuniones de grupo con integrantes que trabajan turnos rotativos.</p>
+      <p><b>Tu misión:</b> Recibir disponibilidad horaria de 4 integrantes y encontrar franjas de coincidencia de al menos 3 personas.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def coincidencias(disponibilidades, minimo=3):
+print(coincidencias([[&quot;18-19&quot;,&quot;19-20&quot;],[&quot;18-19&quot;],[&quot;18-19&quot;,&quot;20-21&quot;],[&quot;17-18&quot;,&quot;18-19&quot;]]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def coincidencias(disponibilidades, minimo=3):
+    # Cada disponibilidad es una lista de franjas, por ejemplo [&quot;18-19&quot;, &quot;19-20&quot;]
+    todas = set().union(*map(set, disponibilidades))
+    return sorted(f for f in todas if sum(f in d for d in disponibilidades) &gt;= minimo)
+
+print(coincidencias([[&quot;18-19&quot;,&quot;19-20&quot;],[&quot;18-19&quot;],[&quot;18-19&quot;,&quot;20-21&quot;],[&quot;17-18&quot;,&quot;18-19&quot;]]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="10"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-11">
+      <div class="reto-head"><span class="badge">RETO 11</span><span class="tag">Académico</span><span class="level básico">Básico</span></div>
+      <h3>Alerta de Inasistencia (Regla del 20%)</h3>
+      <p class="context"><b>Situación:</b> Riesgo de pérdida de asignatura por acumulación de fallas por motivos laborales.</p>
+      <p><b>Tu misión:</b> Calcular el porcentaje de inasistencia según la intensidad horaria y alertar sobre las horas restantes antes de perder la materia.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def alerta_inasistencia(horas_clase, horas_faltadas, limite=.20):
+print(alerta_inasistencia(64, 8))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def alerta_inasistencia(horas_clase, horas_faltadas, limite=.20):
+    porcentaje = horas_faltadas/horas_clase
+    restantes = max(0, int(horas_clase*limite)-horas_faltadas)
+    return porcentaje, restantes, porcentaje &gt;= limite
+
+print(alerta_inasistencia(64, 8))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="11"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-12">
+      <div class="reto-head"><span class="badge">RETO 12</span><span class="tag">Académico</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Optimizador de Micro-tiempos de Estudio en el Bus</h3>
+      <p class="context"><b>Situación:</b> Aprovechamiento de trayectos de 1 a 2 horas en transporte público para estudiar.</p>
+      <p><b>Tu misión:</b> Dada la duración del viaje y una lista de N lecturas/audios con su duración, seleccionar la combinación óptima para el trayecto.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def mochila_tiempo(items, minutos):
+print(mochila_tiempo([(&quot;Lectura&quot;,30,5),(&quot;Audio&quot;,20,4),(&quot;Video&quot;,40,8)],60))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def mochila_tiempo(items, minutos):
+    # items = [(nombre, duración, valor)]
+    mejor=(0, [])
+    for mascara in range(1 &lt;&lt; len(items)):
+        elegidos=[items[i] for i in range(len(items)) if mascara&gt;&gt;i &amp; 1]
+        if sum(x[1] for x in elegidos) &lt;= minutos and sum(x[2] for x in elegidos) &gt; mejor[0]:
+            mejor=(sum(x[2] for x in elegidos), [x[0] for x in elegidos])
+    return mejor
+
+print(mochila_tiempo([(&quot;Lectura&quot;,30,5),(&quot;Audio&quot;,20,4),(&quot;Video&quot;,40,8)],60))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="12"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-13">
+      <div class="reto-head"><span class="badge">RETO 13</span><span class="tag">Seguridad</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Ruta Segura y Mapeo de Zonas Iluminadas</h3>
+      <p class="context"><b>Situación:</b> Desplazamiento a pie desde el campus hacia la estación pasadas las 9:30 p.m.</p>
+      <p><b>Tu misión:</b> Calificar 3 rutas alternativas por iluminación, comercio abierto y presencia policial; calcular índice de seguridad y recomendar ruta.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def ruta_segura(rutas):
+print(ruta_segura([(&quot;A&quot;,8,5,7),(&quot;B&quot;,6,9,8),(&quot;C&quot;,9,4,6)]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def ruta_segura(rutas):
+    # ruta = (nombre, iluminación_0a10, comercio_0a10, policía_0a10)
+    return max(rutas, key=lambda r: .5*r[1]+.3*r[2]+.2*r[3])
+
+print(ruta_segura([(&quot;A&quot;,8,5,7),(&quot;B&quot;,6,9,8),(&quot;C&quot;,9,4,6)]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="13"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-14">
+      <div class="reto-head"><span class="badge">RETO 14</span><span class="tag">Seguridad</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Sistema de Red de Apoyo / Paradero Seguro</h3>
+      <p class="context"><b>Situación:</b> Estudiantes que caminan juntos al salir de clase para evitar hurtos.</p>
+      <p><b>Tu misión:</b> Registrar destino final y hora de salida de N estudiantes para agruparlos automáticamente por paraderos o estaciones comunes.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def agrupar_por_destino(estudiantes):
+print(agrupar_por_destino([(&quot;Ana&quot;,&quot;Portal Norte&quot;,&quot;21:30&quot;),(&quot;Luis&quot;,&quot;Portal Norte&quot;,&quot;21:30&quot;),(&quot;Marta&quot;,&quot;Portal Sur&quot;,&quot;21:30&quot;)]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def agrupar_por_destino(estudiantes):
+    grupos={}
+    for nombre, destino, hora in estudiantes:
+        grupos.setdefault((destino,hora), []).append(nombre)
+    return {k:v for k,v in grupos.items() if len(v)&gt;=2}
+
+print(agrupar_por_destino([(&quot;Ana&quot;,&quot;Portal Norte&quot;,&quot;21:30&quot;),(&quot;Luis&quot;,&quot;Portal Norte&quot;,&quot;21:30&quot;),(&quot;Marta&quot;,&quot;Portal Sur&quot;,&quot;21:30&quot;)]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="14"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-15">
+      <div class="reto-head"><span class="badge">RETO 15</span><span class="tag">Seguridad</span><span class="level básico">Básico</span></div>
+      <h3>Simulador de Reporte de Extravío de Documentos</h3>
+      <p class="context"><b>Situación:</b> Pérdida del carné, cédula o tarjeta de transporte en el trayecto nocturno.</p>
+      <p><b>Tu misión:</b> Flujo interactivo que determine pasos a seguir (bloqueo, denuncia policial, reexpedición) y calcule el costo total de reposición.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def pasos_extravio(objetos):
+print(pasos_extravio([&quot;tarjeta&quot;,&quot;carne&quot;]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def pasos_extravio(objetos):
+    pasos=[]; costo=0
+    objetos={o.lower().replace("é","e") for o in objetos}  # acepta tildes
+    if "tarjeta" in objetos: pasos += ["bloquear tarjeta"]; costo += 8000
+    if "cedula" in objetos: pasos += ["denunciar pérdida", "solicitar duplicado"]; costo += 55000
+    if "carne" in objetos: pasos += ["avisar a la universidad", "pedir reexpedición"]; costo += 15000
+    return pasos, costo
+
+print(pasos_extravio(["tarjeta","carne"]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="15"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-16">
+      <div class="reto-head"><span class="badge">RETO 16</span><span class="tag">Servicios</span><span class="level básico">Básico</span></div>
+      <h3>Disponibilidad de Salas de Cómputo e Impresiones</h3>
+      <p class="context"><b>Situación:</b> Filas para imprimir entregas académicas minutos antes de entrar a clase a las 6:30 p.m.</p>
+      <p><b>Tu misión:</b> Calcular tiempo estimado de espera según páginas a imprimir, impresoras activas y personas en fila; estimar si alcanzará a entregar a tiempo.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def tiempo_impresion(paginas, impresoras, personas_fila, min_por_pagina=0.5):
+print(tiempo_impresion(40, 2, 5))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def tiempo_impresion(paginas, impresoras, personas_fila, min_por_pagina=0.5):
+    if impresoras &lt;= 0: return float(&quot;inf&quot;)
+    espera = personas_fila * 2
+    impresion = paginas * min_por_pagina / impresoras
+    return espera + impresion
+
+print(tiempo_impresion(40, 2, 5))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="16"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-17">
+      <div class="reto-head"><span class="badge">RETO 17</span><span class="tag">Servicios</span><span class="level básico">Básico</span></div>
+      <h3>Gestión de Parqueaderos de Motos y Carros</h3>
+      <p class="context"><b>Situación:</b> Alta demanda de estacionamiento entre 6:00 p.m. y 6:45 p.m.</p>
+      <p><b>Tu misión:</b> Controlar ingreso/salida según capacidad máxima (motos/carros) y aplicar tarifa preferencial nocturna a estudiantes con carné.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def parqueadero(cap_motos, ocup_motos, cap_carros, ocup_carros, tipo, horas):
+print(parqueadero(50,49,20,10,&quot;moto&quot;,3))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def parqueadero(cap_motos, ocup_motos, cap_carros, ocup_carros, tipo, horas):
+    disponible = (ocup_motos &lt; cap_motos) if tipo == &quot;moto&quot; else (ocup_carros &lt; cap_carros)
+    tarifa = (1000 if tipo == &quot;moto&quot; else 2000) * horas
+    return disponible, tarifa * .8  # 20% descuento nocturno estudiantil
+
+print(parqueadero(50,49,20,10,&quot;moto&quot;,3))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="17"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-18">
+      <div class="reto-head"><span class="badge">RETO 18</span><span class="tag">Bienestar</span><span class="level básico">Básico</span></div>
+      <h3>Planificador de Alimentación y Consumo de Cafeína</h3>
+      <p class="context"><b>Situación:</b> Prevención de la fatiga extrema en jornadas combinadas de trabajo y estudio.</p>
+      <p><b>Tu misión:</b> Registrar ingesta de cafeína en mg; emitir alerta si supera 400 mg diarios o si hay consumo posterior a las 8:00 p.m.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def cafeina(mg, hora_ultima):
+print(cafeina(450, 21))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def cafeina(mg, hora_ultima):
+    alertas=[]
+    if mg &gt; 400: alertas.append(&quot;supera 400 mg diarios&quot;)
+    if hora_ultima &gt; 20: alertas.append(&quot;consumo posterior a las 8 p.m.&quot;)
+    return alertas or [&quot;dentro de los límites del ejercicio&quot;]
+
+print(cafeina(450, 21))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="18"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-19">
+      <div class="reto-head"><span class="badge">RETO 19</span><span class="tag">Sostenibilidad</span><span class="level básico">Básico</span></div>
+      <h3>Cálculo de Huella de Carbono del Desplazamiento</h3>
+      <p class="context"><b>Situación:</b> Evaluación del impacto ambiental del transporte diario de los estudiantes en Bogotá.</p>
+      <p><b>Tu misión:</b> Ingresar medios de transporte utilizados y km recorridos semanales para calcular emisiones de CO2 individuales.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def huella_km(trayectos, semanas=1):
+print(huella_km([(&quot;bus&quot;,80),(&quot;moto&quot;,20)]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def huella_km(trayectos, semanas=1):
+    factores={&quot;bus&quot;:0.10,&quot;moto&quot;:0.12,&quot;carro&quot;:0.21,&quot;bici&quot;:0,&quot;caminar&quot;:0}
+    return sum(km*factores.get(m,0) for m,km in trayectos)*semanas
+
+print(huella_km([(&quot;bus&quot;,80),(&quot;moto&quot;,20)]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="19"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-20">
+      <div class="reto-head"><span class="badge">RETO 20</span><span class="tag">Movilidad</span><span class="level básico">Básico</span></div>
+      <h3>Monitor de Clima y Paso por Encharcamientos</h3>
+      <p class="context"><b>Situación:</b> Fuertes lluvias nocturnas que inundan avenidas principales (Auto Norte, Cll 80).</p>
+      <p><b>Tu misión:</b> Evaluar reporte climático y estado de 3 avenidas clave para sugerir rutas alternativas o retraso preventivo de salida.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def clima(rain, avenidas):
+print(clima(8, [(&quot;AutoNorte&quot;,8),(&quot;Calle80&quot;,6),(&quot;Calle13&quot;,3)]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def clima(rain, avenidas):
+    inundadas=[nombre for nombre, nivel in avenidas if nivel &gt;= 7]
+    if rain &gt;= 7 or len(inundadas)&gt;=2: return &quot;Retrasar salida o usar ruta alternativa&quot;, inundadas
+    return &quot;Salida normal con precaución&quot;, inundadas
+
+print(clima(8, [(&quot;AutoNorte&quot;,8),(&quot;Calle80&quot;,6),(&quot;Calle13&quot;,3)]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="20"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-21">
+      <div class="reto-head"><span class="badge">RETO 21</span><span class="tag">Delivery / Trabajo</span><span class="level avanzado">Avanzado</span></div>
+      <h3>Optimización de Rutas de Entrega Nocturna</h3>
+      <p class="context"><b>Situación:</b> Estudiantes que trabajan en apps de reparto tras salir de clase a las 9:30 p.m.</p>
+      <p><b>Tu misión:</b> Dados 4 pedidos con dirección, distancia y propina, ordenar entregas para maximizar ganancias en máximo 1.5 horas.</p>
+      <p><b>Conceptos:</b> optimización, ordenamiento y decisiones bajo restricciones</p>
+      <h4>Ruta paso a paso</h4><ol><li>Define la restricción principal y la medida de éxito.</li><li>Compara varias decisiones posibles.</li><li>Ordena o explora combinaciones cuando sea necesario.</li><li>Justifica por qué tu estrategia es razonable y pruébala.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def entregas(pedidos, limite=90):
+print(entregas([(&quot;A&quot;,30,12000),(&quot;B&quot;,50,18000),(&quot;C&quot;,20,7000),(&quot;D&quot;,40,16000)]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def entregas(pedidos, limite=90):
+    # pedido=(id, minutos, ganancia); estrategia didáctica: mejor ganancia por minuto
+    orden=sorted(pedidos, key=lambda x:x[2]/x[1], reverse=True)
+    elegidas=[]; tiempo=0
+    for p in orden:
+        if tiempo+p[1] &lt;= limite: elegidas.append(p); tiempo+=p[1]
+    return elegidas, sum(p[2] for p in elegidas)
+
+print(entregas([(&quot;A&quot;,30,12000),(&quot;B&quot;,50,18000),(&quot;C&quot;,20,7000),(&quot;D&quot;,40,16000)]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="21"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-22">
+      <div class="reto-head"><span class="badge">RETO 22</span><span class="tag">Comercio</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Gestión de Inventario en Minimarkets Cercanos</h3>
+      <p class="context"><b>Situación:</b> Locales comerciales con flujo masivo de estudiantes en horas pico nocturnas.</p>
+      <p><b>Tu misión:</b> Controlar stock de N productos; emitir alerta de stock crítico (&lt;5 unidades) e identificar el producto más vendido.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def inventario(productos, vendidos):
+print(inventario({"Arroz":3,"Agua":12,"Galletas":4}, {"Arroz":20,"Agua":15,"Galletas":9}))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def inventario(productos, vendidos):
+    criticos=[(n,s) for n,s in productos.items() if s&lt;5]
+    mas_vendido=max(vendidos, key=vendidos.get) if vendidos else None
+    return criticos, mas_vendido
+
+print(inventario({"Arroz":3,"Agua":12,"Galletas":4}, {"Arroz":20,"Agua":15,"Galletas":9}))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="22"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-23">
+      <div class="reto-head"><span class="badge">RETO 23</span><span class="tag">Movilidad</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Calculadora de Costos Compartidos en Uber Pool</h3>
+      <p class="context"><b>Situación:</b> Compañeros que viven hacia el mismo sector y comparten vehículo al salir del campus.</p>
+      <p><b>Tu misión:</b> Ingresar tarifa total, paradas intermedias y km recorridos a cada destino para prorratear el pago equitativamente.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def dividir_viaje(tarifa, distancias):
+print(dividir_viaje(30000,[5,3,2]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def dividir_viaje(tarifa, distancias):
+    total=sum(distancias)
+    return {i+1: round(tarifa*d/total,2) for i,d in enumerate(distancias)}
+
+print(dividir_viaje(30000,[5,3,2]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="23"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-24">
+      <div class="reto-head"><span class="badge">RETO 24</span><span class="tag">Trabajo</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Planificador de Turnos para Call Center Nocturno</h3>
+      <p class="context"><b>Situación:</b> Jornadas laborales de medianoche a 6:00 a.m. combinadas con clases presenciales.</p>
+      <p><b>Tu misión:</b> Validar que el horario propuesto garantice al menos 6 horas continuas de descanso entre clases y turnos laborales.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def turno_valido(fin_turno, inicio_clase, descanso_min=360):
+print(turno_valido(6, 13))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def turno_valido(fin_turno, inicio_clase, descanso_min=360):
+    # horas en formato decimal; permite cruzar medianoche
+    if inicio_clase &lt; fin_turno: inicio_clase += 24
+    return inicio_clase-fin_turno &gt;= descanso_min/60
+
+print(turno_valido(6, 13))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="24"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-25">
+      <div class="reto-head"><span class="badge">RETO 25</span><span class="tag">Académico</span><span class="level básico">Básico</span></div>
+      <h3>Control de Préstamos y Penalizaciones de Biblioteca</h3>
+      <p class="context"><b>Situación:</b> Préstamos de reserva especial para uso durante las clases nocturnas.</p>
+      <p><b>Tu misión:</b> Registrar hora de préstamo y devolución; si excede las 2 horas, calcular la multa por cada minuto de retraso.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def multa_biblioteca(hora_prestamo, hora_devolucion, tarifa_min=100):
+print(multa_biblioteca(18*60, 20*60+15))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def multa_biblioteca(hora_prestamo, hora_devolucion, tarifa_min=100):
+    retraso=max(0, hora_devolucion-hora_prestamo-120)
+    return retraso, retraso*tarifa_min
+
+print(multa_biblioteca(18*60, 20*60+15))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="25"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-26">
+      <div class="reto-head"><span class="badge">RETO 26</span><span class="tag">Académico</span><span class="level básico">Básico</span></div>
+      <h3>Simulador de Matrícula Sabatina vs. Nocturna</h3>
+      <p class="context"><b>Situación:</b> Ajuste de carga académica entre semana y fin de semana para nivelar tiempo.</p>
+      <p><b>Tu misión:</b> Recibir créditos de materias elegidas, verificar tope máximo (18 créditos) y calcular costo con descuento por convenio.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def matricula(creditos, costo_credito, descuento=.10):
+print(matricula([3,3,2,4], 150000))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def matricula(creditos, costo_credito, descuento=.10):
+    if sum(creditos)&gt;18: return &quot;Supera el tope de 18 créditos&quot;
+    return round(sum(creditos)*costo_credito*(1-descuento),2)
+
+print(matricula([3,3,2,4], 150000))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="26"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-27">
+      <div class="reto-head"><span class="badge">RETO 27</span><span class="tag">Académico</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Validador de Prerrequisitos del Plan de Estudios</h3>
+      <p class="context"><b>Situación:</b> Planificación de asignaturas para el siguiente semestre según historia académica.</p>
+      <p><b>Tu misión:</b> Dado un registro de materias aprobadas y una lista de prerrequisitos, listar automáticamente las asignaturas habilitadas.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def materias_habilitadas(aprobadas, materias):
+print(materias_habilitadas([&quot;Python I&quot;,&quot;Matemáticas&quot;], {&quot;Python II&quot;:[&quot;Python I&quot;],&quot;Algoritmos&quot;:[&quot;Python I&quot;,&quot;Matemáticas&quot;],&quot;BD&quot;:[&quot;Redes&quot;]}))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def materias_habilitadas(aprobadas, materias):
+    return [nombre for nombre, requisitos in materias.items() if set(requisitos)&lt;=set(aprobadas)]
+
+print(materias_habilitadas([&quot;Python I&quot;,&quot;Matemáticas&quot;], {&quot;Python II&quot;:[&quot;Python I&quot;],&quot;Algoritmos&quot;:[&quot;Python I&quot;,&quot;Matemáticas&quot;],&quot;BD&quot;:[&quot;Redes&quot;]}))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="27"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-28">
+      <div class="reto-head"><span class="badge">RETO 28</span><span class="tag">Académico</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Evaluador del Impacto de Cancelar Materia</h3>
+      <p class="context"><b>Situación:</b> Decisión de retirar una asignatura antes del límite para no afectar el promedio acumulado.</p>
+      <p><b>Tu misión:</b> Calcular promedio actual y simular promedio proyectado al final del semestre en dos escenarios (mantener o retirar).</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def promedio(notas):
+def comparar_cancelacion(actual, materia, retiro=False):
+print(comparar_cancelacion([(4,3),(3,2)], (2,3), True))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def promedio(notas):
+    return sum(n*p for n,p in notas)/sum(p for n,p in notas)
+def comparar_cancelacion(actual, materia, retiro=False):
+    return promedio(actual) if retiro else promedio(actual+ [materia])
+
+print(comparar_cancelacion([(4,3),(3,2)], (2,3), True))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="28"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-29">
+      <div class="reto-head"><span class="badge">RETO 29</span><span class="tag">Bienestar</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Monitor de Deuda de Sueño Semanal</h3>
+      <p class="context"><b>Situación:</b> Restricción severa de horas de descanso por trabajo y estudio.</p>
+      <p><b>Tu misión:</b> Registrar horas dormidas durante 7 días; comparar con meta de 7h/día y alertar si hay más de 2 días seguidos con &lt;5h.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def deuda_sueno(horas):
+print(deuda_sueno([6,4,4,7,6,5,7]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def deuda_sueno(horas):
+    racha=0; mayor=0
+    for h in horas:
+        racha = racha+1 if h&lt;5 else 0; mayor=max(mayor,racha)
+    deuda=sum(max(0,7-h) for h in horas)
+    return deuda, mayor&gt;2
+
+print(deuda_sueno([6,4,4,7,6,5,7]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="29"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-30">
+      <div class="reto-head"><span class="badge">RETO 30</span><span class="tag">Bienestar</span><span class="level básico">Básico</span></div>
+      <h3>Control de Hidratación en la Jornada Continua</h3>
+      <p class="context"><b>Situación:</b> Continuidad de 8 a 10 horas entre oficina y aulas sin beber suficiente agua.</p>
+      <p><b>Tu misión:</b> Calcular requerimiento hídrico diario según peso en kg, registrar ingestas en mL y mostrar porcentaje de avance hacia la meta.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def hidratacion(peso, ingestas):
+print(hidratacion(70,[500,400,600]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def hidratacion(peso, ingestas):
+    meta=peso*35
+    total=sum(ingestas)
+    return meta,total,round(total/meta*100,1)
+
+print(hidratacion(70,[500,400,600]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="30"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-31">
+      <div class="reto-head"><span class="badge">RETO 31</span><span class="tag">Bienestar</span><span class="level básico">Básico</span></div>
+      <h3>Evaluador del Nivel de Estrés por Carga Combinada</h3>
+      <p class="context"><b>Situación:</b> Identificación de factores de riesgo de agotamiento académico y laboral (Burnout).</p>
+      <p><b>Tu misión:</b> Test de 5 preguntas sobre carga laboral y académica; determinar nivel de riesgo (Bajo, Medio, Alto) y recomendar pausas.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def estres(respuestas):
+print(estres([3,2,3,1,2]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def estres(respuestas):
+    puntaje=sum(respuestas)
+    nivel=&quot;Bajo&quot; if puntaje&lt;=6 else &quot;Medio&quot; if puntaje&lt;=12 else &quot;Alto&quot;
+    return nivel, &quot;Pausa activa y pedir apoyo&quot; if nivel!=&quot;Bajo&quot; else &quot;Mantener hábitos&quot;
+
+print(estres([3,2,3,1,2]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="31"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-32">
+      <div class="reto-head"><span class="badge">RETO 32</span><span class="tag">Bienestar</span><span class="level básico">Básico</span></div>
+      <h3>Contador de Pasos y Distancia en Transbordos</h3>
+      <p class="context"><b>Situación:</b> Caminatas dentro de portales de TransMilenio (Ricaurte, Banderas) y acceso al campus.</p>
+      <p><b>Tu misión:</b> Sumar pasos de 3 tramos del día, convertirlos a km y estimar calorías quemadas durante el desplazamiento.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def pasos_distancia_calorias(tramos, longitud_m=.75):
+print(pasos_distancia_calorias([1200,800,1500]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def pasos_distancia_calorias(tramos, longitud_m=.75):
+    pasos=sum(tramos); km=pasos*longitud_m/1000
+    calorias=km*60
+    return pasos, round(km,2), round(calorias,1)
+
+print(pasos_distancia_calorias([1200,800,1500]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="32"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-33">
+      <div class="reto-head"><span class="badge">RETO 33</span><span class="tag">Seguridad</span><span class="level básico">Básico</span></div>
+      <h3>Simulador de Batería y Ahorro para Emergencias</h3>
+      <p class="context"><b>Situación:</b> Regreso a casa de noche con poca batería en el celular.</p>
+      <p><b>Tu misión:</b> Determinar si la batería alcanzará para la duración del viaje de regreso y recomendar funciones a desactivar (GPS, Datos).</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def bateria_emergencia(bateria, minutos_viaje, consumo_por_minuto):
+print(bateria_emergencia(30,90,.4))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def bateria_emergencia(bateria, minutos_viaje, consumo_por_minuto):
+    necesaria=minutos_viaje*consumo_por_minuto
+    return bateria&gt;=necesaria, [&quot;GPS&quot;,&quot;Datos móviles&quot;] if bateria&lt;necesaria else []
+
+print(bateria_emergencia(30,90,.4))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="33"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-34">
+      <div class="reto-head"><span class="badge">RETO 34</span><span class="tag">Seguridad</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Registro y Clasificación de Incidencias en Campus</h3>
+      <p class="context"><b>Situación:</b> Reportes colaborativos de seguridad en los alrededores de las sedes universitarias.</p>
+      <p><b>Tu misión:</b> Almacenar lista de incidentes (evento, hora, sector); filtrar y desplegar únicamente los ocurridos entre 8:00 p.m. y 10:30 p.m.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def incidencias_nocturnas(incidentes):
+print(incidencias_nocturnas([{&quot;evento&quot;:&quot;hurto&quot;,&quot;hora&quot;:&quot;21:10&quot;,&quot;sector&quot;:&quot;A&quot;},{&quot;evento&quot;:&quot;caída&quot;,&quot;hora&quot;:&quot;18:00&quot;,&quot;sector&quot;:&quot;B&quot;}]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def incidencias_nocturnas(incidentes):
+    # Las horas en formato "HH:MM" se comparan como texto
+    return [i for i in incidentes if "20:00" &lt;= i["hora"] &lt;= "22:30"]
+
+print(incidencias_nocturnas([{"evento":"hurto","hora":"21:10","sector":"A"},{"evento":"caída","hora":"18:00","sector":"B"}]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="34"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-35">
+      <div class="reto-head"><span class="badge">RETO 35</span><span class="tag">Seguridad</span><span class="level básico">Básico</span></div>
+      <h3>Validador de Identidad y Control de Acceso</h3>
+      <p class="context"><b>Situación:</b> Control de torniquetes de acceso peatonal para estudiantes de la jornada nocturna.</p>
+      <p><b>Tu misión:</b> Validar número de documento en la base de datos de matriculados activos; registrar timestamp o incrementar fallos.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def acceso(documento, matriculados, fallos):
+print(acceso(&quot;123&quot;, {&quot;123&quot;,&quot;456&quot;}, 0))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def acceso(documento, matriculados, fallos):
+    if documento in matriculados: return &quot;Acceso permitido&quot;, fallos
+    return &quot;Acceso denegado&quot;, fallos+1
+
+print(acceso(&quot;123&quot;, {&quot;123&quot;,&quot;456&quot;}, 0))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="35"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-36">
+      <div class="reto-head"><span class="badge">RETO 36</span><span class="tag">Seguridad</span><span class="level básico">Básico</span></div>
+      <h3>Calculadora de Costos por Pérdida de Objetos</h3>
+      <p class="context"><b>Situación:</b> Extravío de pertenencias personales o académicos en transporte público o aulas.</p>
+      <p><b>Tu misión:</b> Registrar lista de objetos perdidos con su valor estimado; calcular pérdida total y clasificar prioridad de reposición.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def perdida(objetos):
+print(perdida([(&quot;cuaderno&quot;,30000),(&quot;celular&quot;,900000),(&quot;carné&quot;,15000)]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def perdida(objetos):
+    total=sum(valor for nombre,valor in objetos)
+    prioridad=sorted(objetos, key=lambda x:x[1], reverse=True)
+    return total, prioridad
+
+print(perdida([(&quot;cuaderno&quot;,30000),(&quot;celular&quot;,900000),(&quot;carné&quot;,15000)]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="36"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-37">
+      <div class="reto-head"><span class="badge">RETO 37</span><span class="tag">Vida Universitaria</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Simulador de Arriendo Compartido entre Estudiantes</h3>
+      <p class="context"><b>Situación:</b> Alquiler de vivienda en grupo cerca del campus para reducir tiempos de traslado.</p>
+      <p><b>Tu misión:</b> Dividir canon de arriendo y servicios públicos entre integrantes según el área de habitación ocupada.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def arriendo(canon, servicios, habitaciones):
+print(arriendo(1200000,300000,{&quot;Ana&quot;:12,&quot;Luis&quot;:10,&quot;Marta&quot;:8}))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def arriendo(canon, servicios, habitaciones):
+    total=canon+servicios; area_total=sum(habitaciones.values())
+    return {n: round(total*area/area_total,2) for n,area in habitaciones.items()}
+
+print(arriendo(1200000,300000,{&quot;Ana&quot;:12,&quot;Luis&quot;:10,&quot;Marta&quot;:8}))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="37"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-38">
+      <div class="reto-head"><span class="badge">RETO 38</span><span class="tag">Tecnología</span><span class="level básico">Básico</span></div>
+      <h3>Cálculo de Consumo de Datos en Clases Híbridas</h3>
+      <p class="context"><b>Situación:</b> Conexión a clases remotas o descarga de archivos pesados con datos móviles en el bus.</p>
+      <p><b>Tu misión:</b> Dado el paquete de datos mensual en GB y el consumo por hora de videollamada, calcular en qué día exacto se agotarían los datos.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def agotamiento_datos(paquete_gb, consumo_hora_gb, horas_diarias, dias_mes=30):
+print(agotamiento_datos(20,.7,2))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>import math
+def agotamiento_datos(paquete_gb, consumo_hora_gb, horas_diarias, dias_mes=30):
+    consumo_dia=consumo_hora_gb*horas_diarias
+    if consumo_dia &lt;= 0: return None, consumo_dia
+    dia=math.ceil(round(paquete_gb/consumo_dia, 9))
+    return (dia if dia&lt;=dias_mes else None), consumo_dia  # None: no se agotan en el mes
+
+print(agotamiento_datos(20,.7,2))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="38"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-39">
+      <div class="reto-head"><span class="badge">RETO 39</span><span class="tag">Finanzas</span><span class="level intermedio">Intermedio</span></div>
+      <h3>Planificador de Compra en Merca Nocturna</h3>
+      <p class="context"><b>Situación:</b> Aprovechamiento de promociones de última hora en supermercados al salir de clase (9:30 p.m.).</p>
+      <p><b>Tu misión:</b> Dado un presupuesto límite P y productos con rebaja, seleccionar la combinación que maximice ítems sin exceder P.</p>
+      <p><b>Conceptos:</b> funciones, listas, diccionarios y ciclos</p>
+      <h4>Ruta paso a paso</h4><ol><li>Divide el reto en una función pequeña.</li><li>Elige la estructura de datos: lista o diccionario.</li><li>Recorre los datos con un ciclo y guarda resultados.</li><li>Prueba casos vacíos, extremos y datos inválidos.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def compra_maxima(presupuesto, productos):
+print(compra_maxima(50000,[(&quot;arroz&quot;,12000),(&quot;leche&quot;,5000),(&quot;huevos&quot;,14000),(&quot;pan&quot;,4000)]))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def compra_maxima(presupuesto, productos):
+    # productos=(nombre, precio_rebajado); maximiza cantidad con estrategia de menor precio
+    compra=[]; restante=presupuesto
+    for n,p in sorted(productos,key=lambda x:x[1]):
+        if p&lt;=restante: compra.append(n); restante-=p
+    return compra, restante
+
+print(compra_maxima(50000,[(&quot;arroz&quot;,12000),(&quot;leche&quot;,5000),(&quot;huevos&quot;,14000),(&quot;pan&quot;,4000)]))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="39"> Marcar reto como completado</label>
+    </article><article class="reto" id="reto-40">
+      <div class="reto-head"><span class="badge">RETO 40</span><span class="tag">Movilidad</span><span class="level básico">Básico</span></div>
+      <h3>Eficiencia de Vehículo / Moto en Tráfico Bogotano</h3>
+      <p class="context"><b>Situación:</b> Consumo elevado de combustible por trancones prolongados en avenidas principales.</p>
+      <p><b>Tu misión:</b> Recibir km recorridos y galones consumidos; calcular rendimiento real (km/galón) y comparar costo frente a TransMilenio.</p>
+      <p><b>Conceptos:</b> variables, entrada/salida, condicionales</p>
+      <h4>Ruta paso a paso</h4><ol><li>Subraya los datos de entrada y la salida esperada.</li><li>Convierte el problema en variables con nombres claros.</li><li>Escribe una condición o cálculo sencillo.</li><li>Prueba con un caso normal y un caso límite.</li></ol>
+      <details><summary>Ver pista de inicio</summary><pre><code>def eficiencia(km, galones, costo_galon, pasaje_transmilenio, viajes):
+print(eficiencia(120,4,16000,2950,10))</code></pre></details>
+      <details class="solution"><summary>Ver solución comentada de referencia</summary><pre><code>def eficiencia(km, galones, costo_galon, pasaje_transmilenio, viajes):
+    rendimiento=km/galones
+    costo_transporte=galones*costo_galon
+    costo_tm=pasaje_transmilenio*viajes
+    return rendimiento, costo_transporte, costo_tm
+
+print(eficiencia(120,4,16000,2950,10))</code></pre><p class="note">Modifica los supuestos, cambia los datos y explica cada línea con tus propias palabras.</p></details>
+      <label class="check"><input type="checkbox" data-reto="40"> Marcar reto como completado</label>
+    </article>
+<section><h2>Proyecto final</h2><p>Elige un reto y conviértelo en una pequeña aplicación de consola: menú, validación de entradas, funciones separadas y al menos cinco pruebas. Entrega el archivo <code>.py</code>, una captura de ejecución y un párrafo explicando qué mejorarías.</p></section></main>
+<footer><div class="wrap"><b>Curso: Python desde cero — 40 retos universitarios</b><br><span>Material autoguiado elaborado a partir del banco suministrado por el estudiante. El logotipo CUN se utiliza como referencia visual institucional. Los valores de tarifas, factores y umbrales son supuestos didácticos: ajústalos a la normativa o contexto institucional antes de usarlos en decisiones reales.</span></div></footer>
+<script>const boxes=[...document.querySelectorAll('input[data-reto]')];const count=document.getElementById('count'),fill=document.getElementById('fill');function update(){let n=boxes.filter(x=>x.checked).length;count.textContent=n;fill.style.width=(n/40*100)+'%';localStorage.setItem('python40',JSON.stringify(boxes.map(x=>x.checked)))}try{JSON.parse(localStorage.getItem('python40')||'[]').forEach((v,i)=>boxes[i].checked=v)}catch(e){}boxes.forEach(x=>x.addEventListener('change',update));update();</script></body></html>
